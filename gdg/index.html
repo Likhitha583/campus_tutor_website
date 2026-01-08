@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SVECW Login</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Firebase SDKs (UNCHANGED) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+
+  <div class="main">
+
+    <!-- LEFT SECTION (NEW UI ONLY) -->
+    <div class="left-section">
+      <h1>Welcome to <span>Campus-Tutor</span></h1>
+      <p>
+        A peer-to-peer learning platform designed to help college students
+        understand concepts easily and learn together.
+      </p>
+
+      <!-- Student image (UI only, no logic change) -->
+      <img
+        src="https://images.unsplash.com/photo-1523240795612-9a054b0db644"
+        alt="Students Studying"
+        class="student-image"
+      />
+    </div>
+
+    <!-- RIGHT SECTION (YOUR ORIGINAL CONTAINER + CONDITIONS) -->
+    <div class="container">
+
+      <!-- College logo -->
+      <img
+        src="https://d1hbpr09pwz0sk.cloudfront.net/logo_url/shri-vishnu-college-of-pharmacy-45d59f93"
+        alt="College Logo"
+        class="college-logo"
+      />
+
+      <!-- ORIGINAL CONTENT PRESERVED -->
+      <h1 style="color:black">Welcome to Campus-Tutor</h1>
+      <h2>Login to your account</h2>
+
+      <!-- ORIGINAL BUTTON + onclick -->
+      <button id="loginBtn" onclick="loginWithGoogle()">
+        <img
+          src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+          alt="Google Logo"
+          class="google-logo"
+        />
+        Login with Google
+      </button>
+
+      <!-- ORIGINAL NOTE -->
+      <h6>(Note: Login with your college mail)</h6>
+
+      <!-- ORIGINAL MESSAGE ID -->
+      <p id="message"></p>
+    </div>
+
+  </div>
+
+  <!-- ORIGINAL SCRIPTS -->
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://apis.google.com/js/api.js"></script>
+</body>
+</html>

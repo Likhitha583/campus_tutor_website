@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Profile</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family: "Inter", "Segoe UI", sans-serif;}
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f5fbfd;
+            padding: 20px;
+        }
+        .container {
+            display: flex;
+            gap: 30px;
+            width: 100%;
+            max-width: 1000px;
+        }
+        .profile-card, .profile-display {
+            flex:1;
+            background: rgba(7,52,87,0.7);
+            backdrop-filter: blur(16px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+            border: 1px solid rgba(37,162,50,0.18);
+        }
+        .profile-card h2, .profile-display h2 { text-align:center; margin-bottom:22px; font-size:25px; font-weight:600; letter-spacing:0.4px;}
+        .form-group { margin-bottom:17px; }
+        .form-group label { font-size:13px; font-weight:500; margin-bottom:6px; display:block; color:#e0f6fb;}
+        .form-group input, .form-group textarea {
+            width:100%; padding:11px 14px; border-radius:11px; border:1px solid transparent;
+            outline:none; font-size:14px; background: rgba(255,255,255,0.95); color:#082c41;
+            transition: all 0.25s ease;
+        }
+        .form-group textarea { resize:none; height:78px; }
+        .skills-hint { font-size:11.5px; margin-top:5px; color:#c9f0fa; }
+        .time-box { display:flex; gap:10px; margin-bottom:10px; }
+        .time-box input { flex:1; }
+        .save-btn {
+            width:100%; margin-top:24px; padding:13px; border-radius:30px; border:none;
+            background: linear-gradient(90deg,#43cea2,#185a9d); color:#fff; font-size:15.5px; font-weight:600; cursor:pointer;
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+        .save-btn:hover { transform:translateY(-2px); box-shadow:0 14px 28px rgba(0,0,0,0.4);}
+        .footer-note { text-align:center; font-size:11.5px; margin-top:14px; color:#d4f1f8;}
+
+        /* Profile display styling */
+        .profile-display p { margin-bottom:10px; font-size:14px; color:#e0f6fb; }
+        .profile-display .skills-list { color:#c9f0fa; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Left: Editable Form -->
+    <div class="profile-card">
+        <h2>👩‍🎓 Edit Profile</h2>
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="name" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+            <label>Skills</label>
+            <input type="text" id="skills" placeholder="Eg: Python, Guitar, Dance">
+            <div class="skills-hint">Separate skills using commas</div>
+        </div>
+        <div class="form-group">
+            <label>Available Location</label>
+            <input type="text" id="location" placeholder="Library, Hostel, Online">
+        </div>
+        <div class="form-group">
+            <label>Available Timings</label>
+            <div class="time-box">
+                <input type="time" class="slotStart">
+                <input type="time" class="slotEnd">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>About You (Optional)</label>
+            <textarea id="about" placeholder="Tell something about yourself..."></textarea>
+        </div>
+        <button id="saveBtn" type="button" class="save-btn">Save Profile</button>
+        <p id="status"></p>
+        <div class="footer-note">Your data is visible only to campus users</div>
+    </div>
+
+    <!-- Right: Profile Display -->
+    <div class="profile-display">
+        <h2>👤 Your Profile</h2>
+        <div id="profileContent">
+            <p>Create your profile to see details here!</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script src="firebase.js"></script>
+<script src="app.js"></script>
+<script src="profilepreview.js"></script>
+
+</body>
+</html>

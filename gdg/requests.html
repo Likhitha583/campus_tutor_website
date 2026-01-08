@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Session Requests</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #0b4f6c;
+    }
+
+    .request-card {
+      background: rgba(7, 52, 87, 0.85);
+      color: #fff;
+      padding: 20px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+    }
+
+    .request-card p {
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 25px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .accept {
+      background: linear-gradient(90deg, #43cea2, #185a9d);
+      color: white;
+    }
+
+    .reject {
+      background: #e53935;
+      color: white;
+    }
+
+    a {
+      color: #7CFC00;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .empty {
+      text-align: center;
+      color: #444;
+      font-size: 15px;
+    }
+  </style>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+  <div class="container">
+    <h2>📩 Session Requests</h2>
+    <div id="requestList" class="empty">Loading requests...</div>
+  </div>
+
+  <script src="firebase.js"></script>
+  <script src="requests.js"></script>
+</body>
+</html>

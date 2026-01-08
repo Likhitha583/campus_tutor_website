@@ -1,0 +1,192 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+/* Session Requests card - BLUE / TEAL */
+.session-card {
+  background: linear-gradient(135deg,
+    #0288d1 0%,
+    #03a9f4 40%,
+    #4fc3f7 100%);
+}
+
+/* Dashboard container */
+.dashboard {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.dashboard h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: #2c3e50;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Cards container - SIDE BY SIDE */
+.action-cards {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: nowrap;  /* NEVER wraps - always side-by-side */
+  margin: 20px 0 15px 0;
+  min-height: 300px;
+}
+
+/* Individual card styles */
+.action-card {
+  flex: 1;
+  max-width: 300px;
+  min-width: 280px;
+  padding: 35px 25px;
+  border-radius: 20px;
+  color: white;
+  text-decoration: none;
+  box-shadow: 
+    0 20px 40px rgba(0,0,0,0.15),
+    0 10px 20px rgba(0,0,0,0.1);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.action-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255,255,255,0.1);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 1;
+}
+
+.action-card:hover::before {
+  opacity: 1;
+}
+
+.action-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 
+    0 30px 60px rgba(0,0,0,0.25),
+    0 20px 30px rgba(0,0,0,0.2);
+}
+
+/* Icon circle */
+.icon-placeholder {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  backdrop-filter: blur(5px);
+}
+
+/* Card text */
+.action-card h3 {
+  margin: 0 0 12px 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  position: relative;
+  z-index: 2;
+}
+
+.action-card p {
+  margin: 0;
+  font-size: 1rem;
+  opacity: 0.95;
+  line-height: 1.5;
+  position: relative;
+  z-index: 2;
+}
+
+/* Profile card - PURPLE like screenshot */
+.profile-card {
+  background: linear-gradient(135deg, 
+    #7b1fa2 0%, 
+    #9c27b0 40%, 
+    #ab47bc 100%);
+}
+
+/* Tutor card - ORANGE like screenshot */
+.tutor-card {
+  background: linear-gradient(135deg, 
+    #f57c00 0%, 
+    #ff9800 40%, 
+    #ffb74d 100%);
+}
+
+/* Logout button */
+.logout-btn {
+  background: linear-gradient(135deg, #e53935, #f44336, #ef5350);
+  color: white;
+  border: none;
+  padding: 16px 40px;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 25px rgba(244,67,54,0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 8px;
+}
+
+.logout-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 35px rgba(244,67,54,0.5);
+}
+
+/* Mobile - STILL SIDE BY SIDE but smaller gap */
+@media (max-width: 700px) {
+  .action-cards {
+    gap: 20px;
+  }
+  
+  .action-card {
+    min-width: 240px;
+    padding: 30px 20px;
+  }
+  
+  .icon-placeholder {
+    width: 70px;
+    height: 70px;
+    font-size: 32px;
+  }
+  
+  .dashboard h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .action-cards {
+    flex-direction: column;
+    gap: 25px;
+    flex-wrap: wrap;
+  }
+}

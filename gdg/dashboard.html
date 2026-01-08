@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+
+  <div class="dashboard">
+    <h2>Welcome Student 👋</h2>
+
+    <div class="action-cards">
+      <a href="profile.html" class="action-card profile-card" onclick="goProfile(); return false;">
+        <div class="icon-placeholder">
+          👤 <!-- Profile icon -->
+        </div>
+        <h3>Visit My Profile</h3>
+        <p>View and edit your details</p>
+      </a>
+
+      <a href="search.html" class="action-card tutor-card" onclick="goSearch(); return false;">
+        <div class="icon-placeholder">
+          👨‍🏫 <!-- Tutor icon -->
+        </div>
+        <h3>Search for Tutor</h3>
+        <p>Find the right mentor</p>
+      </a>
+       <a href="requests.html" class="action-card session-card">
+    <div class="icon-placeholder">📩</div>
+    <h3>Session Requests</h3>
+    <p>View and manage session requests</p>
+  </a>
+ 
+    </div>
+
+    <br><br>
+    <button onclick="logout()" class="logout-btn">Logout</button>
+  </div>
+
+
+
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+
+  <script>
+    function goProfile() {
+      window.location.href = "profile.html";
+    }
+
+    function goSearch() {
+      window.location.href = "search.html";
+    }
+
+    function logout() {
+      auth.signOut().then(() => {
+        window.location.href = "index.html";
+      });
+    }
+  </script>
+
+</body>
+</html>
